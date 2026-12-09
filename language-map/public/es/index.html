@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del Español</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app/app.css">
+</head>
+<body>
+<header class="top">
+  <button class="logo" id="home" aria-label="К началу карты"><i></i><span>Mapa del Español</span></button>
+  <button class="search" id="openSearch" aria-label="Найти тему"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sl">Найти тему…</span><kbd>Ctrl K</kbd></button>
+  <div class="sp"></div>
+  <a class="tb lng" href="../en/" title="English" aria-label="Открыть English"><span>EN</span></a>
+  <span class="hint">клик — раскрыть · колесо — масштаб · тяни — двигать</span>
+  <button class="tb" id="g3btn" aria-label="3D-обзор"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span>3D</span></button>
+  <button class="tb" id="tocbtn" aria-label="Оглавление"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M13 12h7M13 18h7"/></svg><span>Оглавление</span></button>
+  <button class="tb" id="revbtn" aria-label="Повторение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span>Повторение</span><b id="revn" class="badge" hidden>0</b></button>
+  <button class="tb" id="multi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h10M7 12c5 0 5-7 10-7M7 12c5 0 5 7 10 7"/></svg><span>Несколько веток</span></button>
+  <button class="ib" id="setbtn" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div class="vwrap"><button class="ib" id="vbtn" aria-label="Выбрать голос озвучки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <div class="vpop" id="vpop" hidden><div class="vh">Голос озвучки</div><ul id="vlist"></ul><div class="vn">▶ — прослушать. Выбор запоминается.</div></div></div>
+  <button class="ib" id="theme" aria-label="Переключить тему"><svg viewBox="0 0 24 24" id="ticon" aria-hidden="true"></svg></button>
+</header>
+
+<main id="stage" aria-label="Карта испанского языка">
+  <svg id="svg"><g class="stars" id="stars"></g><g id="cam"><g id="edges"></g><g id="nodes"></g></g></svg>
+  <p class="loading" id="loading">Загружаю карту…</p>
+</main>
+<div class="treebar" role="group" aria-label="Раскрыть или свернуть карту">
+  <button id="expandAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Раскрыть всё</button>
+  <button id="collapseAll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Свернуть всё</button>
+</div>
+<div class="lvbar" role="group" aria-label="Фильтр по уровню"><span class="lvl">Уровень: <b id="lvsum">все уровни</b></span><div id="lvbtns" class="lvbtns"></div></div>
+
+<aside class="pn" id="pn" aria-live="polite" aria-label="Справка по теме">
+  <button class="ib x" id="close" aria-label="Закрыть справку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="pbody"></div>
+</aside>
+
+<div class="g3" id="g3" hidden>
+  <canvas id="g3c" aria-label="3D-обзор карты: созвездия"></canvas>
+  <div id="g3l" class="g3l"></div>
+  <div class="g3top"><b>Созвездия</b><span>тяни — вращать · колесо — приблизить к курсору · двойной клик по пустому месту — к центру · клик по звезде — открыть тему</span><button class="ib" id="g3close" aria-label="Закрыть 3D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="g3msg" id="g3msg" hidden></p>
+  <div class="g3card" id="g3card" hidden aria-live="polite"></div>
+</div>
+<div class="pal" id="set" hidden>
+  <div class="pbox rbox" role="dialog" aria-modal="true" aria-label="Настройки">
+    <button class="ib x" id="setclose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="setbody"></div>
+  </div>
+</div>
+<div class="pal" id="toc" hidden>
+  <div class="pbox rbox tocbox" role="dialog" aria-modal="true" aria-label="Оглавление">
+    <button class="ib x" id="tclose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="tbody"></div>
+  </div>
+</div>
+<div class="pal" id="rev" hidden>
+  <div class="pbox rbox" role="dialog" aria-modal="true" aria-label="Повторение">
+    <button class="ib x" id="rclose" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="rbody"></div>
+  </div>
+</div>
+<div class="pal" id="pal" hidden>
+  <div class="pbox" role="dialog" aria-modal="true" aria-label="Поиск темы">
+    <label class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Тема по-испански или по-русски: subjuntivo, артикль…" autocomplete="off" spellcheck="false"></label>
+    <ul id="res" role="listbox"></ul>
+    <div class="pfoot">↑↓ выбрать · Enter открыть · Esc закрыть</div>
+  </div>
+</div>
+<script src="lang.js"></script>
+<script src="conj.js"></script>
+<script src="../app/app.js"></script>
+<script src="../app/trainer.js"></script>
+<script src="../app/toc.js"></script>
+<script src="../app/galaxy.js"></script>
+<script src="../app/ai.js"></script>
+</body>
+</html>

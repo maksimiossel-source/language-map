@@ -1,0 +1,13 @@
+/* English: red accent palette, to tell it apart from the Spanish (cyan) version at a glance */
+:root{--bg:#10070A;--panel:#1A0B11;--node:#1A0B11;--chip:#26111A;--line:#3B1823;--edge:#52222F;--mut:#B79AA3;--ink:#F6E9EC;
+  --acc:#FF4D5E;--accInk:#1A0508;--glow:rgba(255,77,94,.55);--irr:#B79CFF;--bad:#FFB4A2}
+:root[data-theme=light]{--bg:#FBF5F5;--panel:#FFFFFF;--node:#FFFFFF;--chip:#F5E7E9;--line:#EEDCDF;--edge:#DDBFC4;--mut:#6B4E55;--ink:#1F1114;
+  --acc:#C8102E;--accInk:#FFFFFF;--glow:rgba(200,16,46,.25);--irr:#6D28D9;--bad:#B45309}
+/* 3D view is always dark */
+.g3{background:#10070A}
+.g3l .lb{text-shadow:0 0 6px #10070A,0 0 2px #10070A}
+.g3top{background:linear-gradient(#10070A,transparent)}
+.g3top .ib{background:#26111A;border-color:#3B1823}
+.g3card{background:rgba(26,11,17,.9);border-color:#3B1823}
+.g3card .tag{border-color:#3B1823}
+.g3top span,.g3msg,.g3card small,.g3card p,.g3card .tag{color:#B79AA3}

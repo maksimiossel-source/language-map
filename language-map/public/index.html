@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language Map — карта языка</title>
+<meta name="description" content="Грамматика испанского и английского в виде интерактивной карты: справка, формы глаголов, тренажёр.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 700px at 70% -10%,#1b2a5a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#3a1747 0%,transparent 55%),#070a17;color:#e8ecff;display:flex;align-items:center;justify-content:center;padding:24px}
+main{max-width:860px;width:100%}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,56px);margin:0 0 10px;letter-spacing:-.02em}
+h1 i{display:inline-block;width:.45em;height:.45em;border-radius:50%;background:#46e3ff;box-shadow:0 0 24px #46e3ff;margin-right:.3em;vertical-align:.08em}
+p.lead{color:#aab3d6;font-size:18px;line-height:1.5;margin:0 0 34px;max-width:620px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.card{display:block;padding:26px 26px 22px;border-radius:22px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+a.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 50px -20px var(--c)}
+a.card b{font-family:'Space Grotesk',sans-serif;font-size:30px;display:block;margin-bottom:4px}
+a.card span{color:#aab3d6}
+a.card em{position:absolute;right:20px;top:18px;font-style:normal;font-family:'Space Grotesk';font-weight:700;color:var(--c);opacity:.9}
+ul{color:#aab3d6;margin:34px 0 0;padding-left:18px;line-height:1.8}
+</style>
+</head>
+<body><main>
+<h1><i></i>Language Map</h1>
+<p class="lead">Грамматика как карта: вся структура языка в одном графе. Справка на русском по каждой теме, таблицы форм глаголов с подсветкой неправильных и тренажёр с интервальным повторением.</p>
+<div class="cards">
+<a class="card" href="es/" style="--c:#5ee6ff"><em>ES</em><b>Español</b><span>Испанский: 16 времён, спряжение 150+ глаголов</span></a>
+<a class="card" href="en/" style="--c:#ff4d5e"><em>EN</em><b>English</b><span>Английский: 12 времён, 150 глаголов, три формы, вопрос и отрицание</span></a>
+</div>
+<ul><li>Прогресс хранится в браузере; его можно выгрузить и загрузить в ⚙ настройках.</li><li>Примеры от ИИ — с вашим ключом OpenAI, Anthropic или OpenRouter (ключ остаётся только в браузере).</li></ul>
+</main></body></html>
